@@ -189,7 +189,7 @@ def _metric(label,value,footer=""):
 
 
 def _tokens(trace):
-    if trace.get('mode') == 'LOCAL_DIAGNOSTICS' and trace.get('state') == 'completed':
+    if trace.get('mode') in ('LOCAL_DIAGNOSTICS','KNOWLEDGE_REUSE') and trace.get('state') == 'completed':
         return {'available':True,'complete':True,'input_tokens':0,'output_tokens':0,'cache_creation_input_tokens':0,'cache_read_input_tokens':0,'cost_usd':0.0}
     if trace.get("state")=="recorded":
         t=trace.get("recorded_tokens")

@@ -18,3 +18,4 @@ jobs:
       - run: python -m unittest -v test_agent_activity.py Test_Cost_Optimization.py
       - run: python SmokeTest.py
       - run: python Benchmark_Cost_Optimization.py
+      - run: python KnowledgeSmokeTest.py

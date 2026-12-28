@@ -2,6 +2,8 @@
 # WATCHBUG_AGENT_ACTIVITY_V1
 # WATCHBUG_COST_OPTIMIZATION_V1
 import SmartAgent as _wb_smart
+import KnowledgeBase as _wb_knowledge
+import sqlite3
 import AgentTrace as _wb_trace
 import json, os, time, sys, subprocess, hashlib, difflib, uuid
 from pathlib import Path
@@ -62,13 +64,24 @@ def investigate(i,mode,key=None,model=agent.MODEL,progress=None,feedback=None):
         archive=OUT/'Attempts'/i['incident_id']/uuid.uuid4().hex
         save(archive/'report.json',old)
         if get_validation(i): save(archive/'validation.json',get_validation(i))
-    save(report_path(i),r); return r
+    save(report_path(i),r)
+    try:
+        _wb_knowledge.record_reuse(r,file_hash(report_path(i)))
+    except (OSError,ValueError,KeyError,sqlite3.Error):
+        print("Knowledge reuse audit could not be saved; candidate still requires review.",flush=True)
+    return r
 
 @_wb_trace.trace_review
 def submit_review(i,reviewer,notes,decision,reviewed_hash,isolated=False):
     if not reviewer.strip() or not notes.strip(): raise ValueError('Reviewer and review notes required')
     r=get_report(i); path=report_path(i)
     if not r or file_hash(path)!=reviewed_hash: raise ValueError('Candidate changed; review again')
+    # Capture source/test/contract identity for the reviewed candidate, independently of model output.
+    knowledge_scope=None
+    try:
+        knowledge_scope=_wb_knowledge.scope_signature(i,project(i))
+    except (OSError,ValueError,KeyError,TypeError):
+        pass
     c=CAT[i['project_id']]; meta={'review_id':uuid.uuid4().hex,'incident_id':i['incident_id'],'project_id':i['project_id'],'reviewer':reviewer.strip(),'notes':notes.strip(),'decision':decision,'submitted_at':now(),'report_hash':reviewed_hash,'mode':r['mode']}
     save(OUT/'Reviews'/(meta['review_id']+'.json'),meta)
     if decision=='REJECT': result={'status':'REJECTED'}
@@ -81,7 +94,12 @@ def submit_review(i,reviewer,notes,decision,reviewed_hash,isolated=False):
         seen={a['tool'] for a in r.get('tool_calls',[]) if 'result' in a}
         result={'status':'DIAGNOSIS_ACCEPTED' if r.get('category')==c['category'] and set(c['tools'])<=seen else 'DIAGNOSIS_NEEDS_EVIDENCE','expected_category':c['category'],'actual_category':r.get('category'),'missing_tools':sorted(set(c['tools'])-seen),'recovery_executed':False}
     else: raise ValueError('Unknown decision')
-    result.update(meta); save(validation_path(i),result); return result
+    result.update(meta); save(validation_path(i),result)
+    try:
+        _wb_knowledge.record_review(i,project(i),r,result,file_hash(path),knowledge_scope)
+    except (OSError,ValueError,KeyError,TypeError,sqlite3.Error,SyntaxError):
+        print("Knowledge storage unavailable; saved review remains authoritative.",flush=True)
+    return result
 
 def rows():
     result=[]

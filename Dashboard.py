@@ -92,8 +92,8 @@ with st.sidebar:
     st.markdown('## Watch<span style="color:#FF7900">Bug</span> AI',unsafe_allow_html=True)
     page = st.radio(
     'Workspace',
-    ['Overview', 'Incidents', 'Agent Activity', 'Coverage'],
-    format_func=lambda x: ('Agent Activity' if x == 'Agent Activity' else ({'Overview':'Executive Overview','Incidents':'Incident Management','Coverage':'Validation Results'}[x])),
+    ['Overview', 'Incidents', 'Agent Activity', 'Knowledge Center', 'Coverage'],
+    format_func=lambda x: ('Agent Activity' if x == 'Agent Activity' else ({'Overview':'Executive Overview','Incidents':'Incident Management','Coverage':'Validation Results','Knowledge Center':'Knowledge Center'}[x])),
     label_visibility='collapsed',
     key='wb_page'
 )
@@ -105,7 +105,7 @@ with st.sidebar:
         authorized=st.checkbox('Allow sending synthetic evidence to Claude',key='wb_consent')
         with st.expander('AI settings'):
             model=st.text_input('Model',value=model,key='wb_model')
-    if mode == 'LOCAL_ONLY': st.caption('No Claude requests. Unconfirmed cases require Smart or Live Claude.')
+    if mode == 'LOCAL_ONLY': st.caption('No Claude requests. Local diagnostics and exact validated knowledge only.')
     if st.button('Scan logs',use_container_width=True):
         try:
             with st.spinner('Scanning demo logs…'): w.scan()
@@ -162,6 +162,11 @@ if page == 'Overview':
     st.stop()
 if page == 'Agent Activity':
     _wb_activity_ui.render_page(rows, incidents, w, active_locator_report, real_incidents)
+    st.stop()
+
+if page == 'Knowledge Center':
+    import KnowledgeUI
+    KnowledgeUI.render_page()
     st.stop()
 
 if page=='Coverage':
@@ -368,7 +373,7 @@ if v:
             for tool in missing:
                 st.write(f"- {tool}()")
 
-        if mode == 'LIVE_CLAUDE':
+        if mode in ('LIVE_CLAUDE','SMART'):
             if st.button(
                 "Reinvestigate",
                 type="primary",
@@ -388,7 +393,7 @@ if v:
     with st.expander('Validation details'):
         st.write('Reviewer: '+str(v.get('reviewer','—'))); st.write(v.get('notes','')); st.json(v)
     if s in GOOD: st.button('Next open incident',type='primary',use_container_width=True,on_click=next_pending,args=(rows,))
-    elif s=='VALIDATION_FAILED' and mode=='LIVE_CLAUDE':
+    elif s=='VALIDATION_FAILED' and mode in ('LIVE_CLAUDE','SMART'):
         if st.button('Reinvestigate failed tests',type='primary',disabled=not authorized): investigate(i,feedback=v)
 
 # A new candidate must be reviewed against its exact saved hash.

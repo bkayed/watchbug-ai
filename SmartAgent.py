@@ -6,6 +6,7 @@ import ClaudeAgent as agent
 from EvidenceOptimizer import OptimizedTools,selected_tools
 from IncidentRouter import try_local,NeedsClaude
 from TokenManager import Budget,BudgetExceeded
+import KnowledgeBase as knowledge
 
 def _create(create,**kwargs):
     # The previous Agent Activity add-on is optional.
@@ -26,8 +27,10 @@ def investigate(i,p,mode,key,model,progress=None,feedback=None,client_factory=No
     if feedback is None:
         local,reason=try_local(session,progress)
         if local: return local
+        reused=knowledge.propose(agent.Investigation(i,p),p,progress)
+        if reused: return reused
     else: reason="Prior review or validation requires a new investigation."
-    if mode=="LOCAL_ONLY": raise NeedsClaude("No confirmed local diagnosis. Choose Smart optimized or Live Claude with approved evidence.")
+    if mode=="LOCAL_ONLY": raise NeedsClaude("No confirmed local diagnosis or exact validated knowledge match. Choose Smart optimized or Live Claude with approved evidence.")
     # Fresh session: the existing tool scope and patch/review guards remain authoritative.
     session=agent.Investigation(i,p)
     tools=selected_tools(agent.TOOLS,session.diagnostics.case)

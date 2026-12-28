@@ -161,7 +161,7 @@ class Run:
         if isinstance(result, dict):
             self.data["result_status"] = _status(result.get("status"))
         self.data["report_signature"] = sig
-        if isinstance(result, dict) and result.get('mode') in ('LOCAL_DIAGNOSTICS','SMART_CLAUDE'):
+        if isinstance(result, dict) and result.get('mode') in ('LOCAL_DIAGNOSTICS','SMART_CLAUDE','KNOWLEDGE_REUSE'):
             self.data['mode'] = result['mode']
         self.publish()
 
