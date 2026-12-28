@@ -1,0 +1,38 @@
+{
+  "D001": {
+    "old": "return sum(float(payment['amount']) for payment in payments)",
+    "new": "return sum(float(payment['amount']) for payment in payments if payment.get('amount') is not None)"
+  },
+  "D002": {
+    "old": "record['affected_customer']",
+    "new": "record['affected_customers']"
+  },
+  "D003": {
+    "old": "    successful = sum",
+    "new": "    if not statuses:\n        return 0.0\n    successful = sum"
+  },
+  "D004": {
+    "old": "total != len(uploaded_customers) or total != success + failed",
+    "new": "total != success + failed"
+  },
+  "D007": {
+    "old": "    paid = float(row['confirmed_payment'])",
+    "new": "    raw_paid = row.get('confirmed_payment')\n    if raw_paid is None or (isinstance(raw_paid, str) and not raw_paid.strip()):\n        return 'DATA_PENDING'\n    paid = float(raw_paid)"
+  },
+  "D012": {
+    "old": "states[:1]",
+    "new": "states[:3]"
+  },
+  "D014": {
+    "old": "r['status'] == 'UNPROCESSED'",
+    "new": "r['status'] not in ('SUCCESS', 'BUSINESS_REJECTED')"
+  },
+  "D015": {
+    "old": "return eligible",
+    "new": "return eligible and not dry_run"
+  },
+  "D016": {
+    "old": "if domain == 'net': return 'Queue A'",
+    "new": "if domain == 'net': return 'Queue B'"
+  }
+}

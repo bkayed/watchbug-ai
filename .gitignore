@@ -1,0 +1,37 @@
+# Local runtime data, log evidence, reports, generated fixtures and databases
+/Output/
+/Config.xlsx
+/Reference_Test_Results.json
+**/Logs/
+**/Fixtures/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+# Secrets and local environments
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+**/secrets/
+**/credentials/
+*.pem
+*.key
+*.pfx
+*.p12
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+# Local backups and artifacts
+WatchBug_*_Backup_*/
+*.zip
+*.xlsx
+*.xls
+*.docx
+*.pptx
+*.webp
+.DS_Store
+Thumbs.db

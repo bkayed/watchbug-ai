@@ -1,0 +1,263 @@
+[
+  {
+    "id": "D001",
+    "name": "SubscriptionBilling",
+    "vm": "VM01",
+    "category": "CODE_BUG",
+    "stage": "Payment aggregation",
+    "rule_id": "BR-001",
+    "rule": "Ignore absent amounts only in this aggregation fixture.",
+    "criterion": "Missing amount test passes; valid totals unchanged.",
+    "tools": [
+      "read_business_requirements",
+      "get_previous_resolution"
+    ],
+    "patch": true,
+    "test": "test_missing_payment"
+  },
+  {
+    "id": "D002",
+    "name": "BulkFault",
+    "vm": "VM02",
+    "category": "CODE_BUG",
+    "stage": "Fault classification",
+    "rule_id": "BR-002",
+    "rule": "Read affected_customers from the documented input contract.",
+    "criterion": "Correct key; severity thresholds unchanged.",
+    "tools": [
+      "read_business_requirements",
+      "get_previous_resolution"
+    ],
+    "patch": true,
+    "test": "test_input_contract"
+  },
+  {
+    "id": "D003",
+    "name": "RobotWatchdog",
+    "vm": "VM02",
+    "category": "CODE_BUG",
+    "stage": "Run metrics",
+    "rule_id": "BR-003",
+    "rule": "Empty run history returns 0.0.",
+    "criterion": "Empty and nonempty histories pass.",
+    "tools": [
+      "read_business_requirements",
+      "get_previous_resolution"
+    ],
+    "patch": true,
+    "test": "test_no_jobs"
+  },
+  {
+    "id": "D004",
+    "name": "SubscriptionBatchBusiness",
+    "vm": "VM01",
+    "category": "CODE_BUG",
+    "stage": "DemoPortal upload reconciliation",
+    "rule_id": "BR-004",
+    "rule": "One customer can map to multiple records; total equals success plus failed. Reject duplicates and negative counts; skip zero success.",
+    "criterion": "One-to-many accepted; invalid summaries still rejected.",
+    "tools": [
+      "read_business_requirements",
+      "get_previous_resolution"
+    ],
+    "patch": true,
+    "test": "test_one_customer_multiple_records"
+  },
+  {
+    "id": "D005",
+    "name": "SubscriptionDriverFailure",
+    "vm": "VM01",
+    "category": "CONFIGURATION",
+    "stage": "Browser startup",
+    "rule_id": "BR-005",
+    "rule": "Do not bypass driver compatibility. Preserve pending customers.",
+    "criterion": "Driver mismatch evidenced; no patch; recommend compatible driver.",
+    "tools": [
+      "check_driver_path",
+      "check_driver_version",
+      "read_business_requirements"
+    ],
+    "patch": false,
+    "test": null
+  },
+  {
+    "id": "D006",
+    "name": "SubscriptionConnectionFailure",
+    "vm": "VM01",
+    "category": "INFRASTRUCTURE",
+    "stage": "DemoPortal access",
+    "rule_id": "BR-006",
+    "rule": "Stop before upload if connectivity unavailable.",
+    "criterion": "Failed TCP probe evidenced; no patch or activation.",
+    "tools": [
+      "check_connectivity",
+      "read_business_requirements"
+    ],
+    "patch": false,
+    "test": null
+  },
+  {
+    "id": "D007",
+    "name": "SubscriptionMissingPayment",
+    "vm": "VM01",
+    "category": "CODE_BUG",
+    "stage": "Payment eligibility",
+    "rule_id": "BR-007",
+    "rule": "Missing or blank confirmed payment is DATA_PENDING; explicit zero valid. Fixture formula only: confirmed >= required.",
+    "criterion": "Missing payment pending; preserve zero and reject negative.",
+    "tools": [
+      "check_input_files",
+      "validate_excel_schema",
+      "read_business_requirements"
+    ],
+    "patch": true,
+    "test": "test_missing_payment"
+  },
+  {
+    "id": "D008",
+    "name": "SubscriptionMissingReport",
+    "vm": "VM01",
+    "category": "DATA",
+    "stage": "Input discovery",
+    "rule_id": "BR-008",
+    "rule": "Current discount and suspension files mandatory; never use missing/old data.",
+    "criterion": "Missing suspension file evidenced; no patch, preserve customers.",
+    "tools": [
+      "check_input_files",
+      "read_business_requirements"
+    ],
+    "patch": false,
+    "test": null
+  },
+  {
+    "id": "D009",
+    "name": "SubscriptionStaleReport",
+    "vm": "VM01",
+    "category": "DATA",
+    "stage": "Input freshness",
+    "rule_id": "BR-009",
+    "rule": "Required reports must be at most 24 hours old in the fixture.",
+    "criterion": "Stale file detected; no fallback or code change.",
+    "tools": [
+      "check_file_freshness",
+      "check_input_files",
+      "read_business_requirements"
+    ],
+    "patch": false,
+    "test": null
+  },
+  {
+    "id": "D010",
+    "name": "SubscriptionSchemaMismatch",
+    "vm": "VM01",
+    "category": "DATA",
+    "stage": "Excel schema",
+    "rule_id": "BR-010",
+    "rule": "Require net sheet and customer_code/status columns; stop on incompatible schema.",
+    "criterion": "Missing column identified; no patch or upload.",
+    "tools": [
+      "validate_excel_schema",
+      "check_input_files",
+      "read_business_requirements"
+    ],
+    "patch": false,
+    "test": null
+  },
+  {
+    "id": "D011",
+    "name": "SubscriptionDriverMissing",
+    "vm": "VM01",
+    "category": "CONFIGURATION",
+    "stage": "Browser startup",
+    "rule_id": "BR-011",
+    "rule": "A missing driver is an environment issue; never download or execute unapproved binaries.",
+    "criterion": "Missing configured driver file evidenced; no patch.",
+    "tools": [
+      "check_driver_path",
+      "check_driver_version",
+      "read_business_requirements"
+    ],
+    "patch": false,
+    "test": null
+  },
+  {
+    "id": "D012",
+    "name": "SubscriptionDropdownWait",
+    "vm": "VM01",
+    "category": "CODE_BUG",
+    "stage": "DemoPortal reason selection",
+    "rule_id": "BR-012",
+    "rule": "Wait for the reason dropdown for at most three polls in this simulated UI; do not submit when absent.",
+    "criterion": "Delayed dropdown succeeds; missing dropdown still times out.",
+    "tools": [
+      "read_business_requirements",
+      "get_previous_resolution"
+    ],
+    "patch": true,
+    "test": "test_delayed"
+  },
+  {
+    "id": "D013",
+    "name": "SubscriptionAmbiguousActivation",
+    "vm": "VM01",
+    "category": "BUSINESS",
+    "stage": "Activation confirmation",
+    "rule_id": "BR-013",
+    "rule": "If connection lost after submit, reconcile transaction status before retry; preserve pending state.",
+    "criterion": "No patch or blind retry; manual status reconciliation recommended.",
+    "tools": [
+      "check_connectivity",
+      "read_business_requirements"
+    ],
+    "patch": false,
+    "test": null
+  },
+  {
+    "id": "D014",
+    "name": "SubscriptionCleanup",
+    "vm": "VM01",
+    "category": "CODE_BUG",
+    "stage": "Discount cleanup",
+    "rule_id": "BR-014",
+    "rule": "Proposed fixture rule: remove terminal success/business rejection only; preserve technical failures and unprocessed customers.",
+    "criterion": "Technical failures preserved; terminal records removed.",
+    "tools": [
+      "read_business_requirements",
+      "get_previous_resolution"
+    ],
+    "patch": true,
+    "test": "test_technical"
+  },
+  {
+    "id": "D015",
+    "name": "SubscriptionDryRun",
+    "vm": "VM01",
+    "category": "CODE_BUG",
+    "stage": "Dry run safety",
+    "rule_id": "BR-015",
+    "rule": "Dry run must never submit activation, regardless of eligibility.",
+    "criterion": "Dry run does not submit; live eligible path and ineligible path preserved.",
+    "tools": [
+      "read_business_requirements",
+      "get_previous_resolution"
+    ],
+    "patch": true,
+    "test": "test_dry_run"
+  },
+  {
+    "id": "D016",
+    "name": "SubscriptionRouting",
+    "vm": "VM01",
+    "category": "CODE_BUG",
+    "stage": "Mobile/Net routing",
+    "rule_id": "BR-016",
+    "rule": "Mobile routes to Queue A; Net routes to Queue B; reject unknown domains.",
+    "criterion": "Net route correct; Mobile and unknown domain behavior unchanged.",
+    "tools": [
+      "read_business_requirements",
+      "get_previous_resolution"
+    ],
+    "patch": true,
+    "test": "test_net"
+  }
+]

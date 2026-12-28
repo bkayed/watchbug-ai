@@ -1,0 +1,283 @@
+{
+  "scope": "Synthetic portfolio build; no live Claude requests or live browser operation",
+  "unit_tests_passed": 18,
+  "reference_scenarios": 16,
+  "generated_logs": 32,
+  "reference_test_outcomes": [
+    {
+      "id": "D001",
+      "category": "CODE_BUG",
+      "status": "FIX_VALIDATED",
+      "before": 2,
+      "after": 3,
+      "tools": [
+        "get_incident",
+        "list_source_files",
+        "read_source_file",
+        "read_source_file",
+        "read_business_requirements",
+        "get_previous_resolution",
+        "submit_resolution"
+      ]
+    },
+    {
+      "id": "D002",
+      "category": "CODE_BUG",
+      "status": "FIX_VALIDATED",
+      "before": 2,
+      "after": 3,
+      "tools": [
+        "get_incident",
+        "list_source_files",
+        "read_source_file",
+        "read_source_file",
+        "read_business_requirements",
+        "get_previous_resolution",
+        "submit_resolution"
+      ]
+    },
+    {
+      "id": "D003",
+      "category": "CODE_BUG",
+      "status": "FIX_VALIDATED",
+      "before": 2,
+      "after": 3,
+      "tools": [
+        "get_incident",
+        "list_source_files",
+        "read_source_file",
+        "read_source_file",
+        "read_business_requirements",
+        "get_previous_resolution",
+        "submit_resolution"
+      ]
+    },
+    {
+      "id": "D004",
+      "category": "CODE_BUG",
+      "status": "FIX_VALIDATED",
+      "before": 2,
+      "after": 3,
+      "tools": [
+        "get_incident",
+        "list_source_files",
+        "read_source_file",
+        "read_source_file",
+        "read_business_requirements",
+        "get_previous_resolution",
+        "submit_resolution"
+      ]
+    },
+    {
+      "id": "D005",
+      "category": "CONFIGURATION",
+      "status": "DIAGNOSIS_ACCEPTED",
+      "before": null,
+      "after": null,
+      "tools": [
+        "get_incident",
+        "list_source_files",
+        "read_source_file",
+        "read_source_file",
+        "check_driver_path",
+        "check_driver_version",
+        "read_business_requirements",
+        "submit_resolution"
+      ]
+    },
+    {
+      "id": "D006",
+      "category": "INFRASTRUCTURE",
+      "status": "DIAGNOSIS_ACCEPTED",
+      "before": null,
+      "after": null,
+      "tools": [
+        "get_incident",
+        "list_source_files",
+        "read_source_file",
+        "read_source_file",
+        "check_connectivity",
+        "read_business_requirements",
+        "submit_resolution"
+      ]
+    },
+    {
+      "id": "D007",
+      "category": "CODE_BUG",
+      "status": "FIX_VALIDATED",
+      "before": 2,
+      "after": 3,
+      "tools": [
+        "get_incident",
+        "list_source_files",
+        "read_source_file",
+        "read_source_file",
+        "check_input_files",
+        "validate_excel_schema",
+        "read_business_requirements",
+        "submit_resolution"
+      ]
+    },
+    {
+      "id": "D008",
+      "category": "DATA",
+      "status": "DIAGNOSIS_ACCEPTED",
+      "before": null,
+      "after": null,
+      "tools": [
+        "get_incident",
+        "list_source_files",
+        "read_source_file",
+        "read_source_file",
+        "check_input_files",
+        "read_business_requirements",
+        "submit_resolution"
+      ]
+    },
+    {
+      "id": "D009",
+      "category": "DATA",
+      "status": "DIAGNOSIS_ACCEPTED",
+      "before": null,
+      "after": null,
+      "tools": [
+        "get_incident",
+        "list_source_files",
+        "read_source_file",
+        "read_source_file",
+        "check_file_freshness",
+        "check_input_files",
+        "read_business_requirements",
+        "submit_resolution"
+      ]
+    },
+    {
+      "id": "D010",
+      "category": "DATA",
+      "status": "DIAGNOSIS_ACCEPTED",
+      "before": null,
+      "after": null,
+      "tools": [
+        "get_incident",
+        "list_source_files",
+        "read_source_file",
+        "read_source_file",
+        "validate_excel_schema",
+        "check_input_files",
+        "read_business_requirements",
+        "submit_resolution"
+      ]
+    },
+    {
+      "id": "D011",
+      "category": "CONFIGURATION",
+      "status": "DIAGNOSIS_ACCEPTED",
+      "before": null,
+      "after": null,
+      "tools": [
+        "get_incident",
+        "list_source_files",
+        "read_source_file",
+        "read_source_file",
+        "check_driver_path",
+        "check_driver_version",
+        "read_business_requirements",
+        "submit_resolution"
+      ]
+    },
+    {
+      "id": "D012",
+      "category": "CODE_BUG",
+      "status": "FIX_VALIDATED",
+      "before": 2,
+      "after": 3,
+      "tools": [
+        "get_incident",
+        "list_source_files",
+        "read_source_file",
+        "read_source_file",
+        "read_business_requirements",
+        "get_previous_resolution",
+        "submit_resolution"
+      ]
+    },
+    {
+      "id": "D013",
+      "category": "BUSINESS",
+      "status": "DIAGNOSIS_ACCEPTED",
+      "before": null,
+      "after": null,
+      "tools": [
+        "get_incident",
+        "list_source_files",
+        "read_source_file",
+        "read_source_file",
+        "check_connectivity",
+        "read_business_requirements",
+        "submit_resolution"
+      ]
+    },
+    {
+      "id": "D014",
+      "category": "CODE_BUG",
+      "status": "FIX_VALIDATED",
+      "before": 2,
+      "after": 3,
+      "tools": [
+        "get_incident",
+        "list_source_files",
+        "read_source_file",
+        "read_source_file",
+        "read_business_requirements",
+        "get_previous_resolution",
+        "submit_resolution"
+      ]
+    },
+    {
+      "id": "D015",
+      "category": "CODE_BUG",
+      "status": "FIX_VALIDATED",
+      "before": 2,
+      "after": 3,
+      "tools": [
+        "get_incident",
+        "list_source_files",
+        "read_source_file",
+        "read_source_file",
+        "read_business_requirements",
+        "get_previous_resolution",
+        "submit_resolution"
+      ]
+    },
+    {
+      "id": "D016",
+      "category": "CODE_BUG",
+      "status": "FIX_VALIDATED",
+      "before": 2,
+      "after": 3,
+      "tools": [
+        "get_incident",
+        "list_source_files",
+        "read_source_file",
+        "read_source_file",
+        "read_business_requirements",
+        "get_previous_resolution",
+        "submit_resolution"
+      ]
+    }
+  ],
+  "smart_routing": {
+    "incidents": 16,
+    "local_diagnoses": 6,
+    "ai_required": 10,
+    "model_requests": 0
+  },
+  "controlled_payload_test": {
+    "original_json_chars": 33492,
+    "optimized_json_chars": 1851,
+    "duplicates_removed": 19,
+    "original_source_lines": 500,
+    "returned_source_lines": 120,
+    "note": "Controlled synthetic payloads; character/line reduction is not token or invoice savings."
+  }
+}
