@@ -8,6 +8,7 @@ MODE_LABELS = {
     "REFERENCE": "Offline reference",
     "SMART_CLAUDE": "Smart Claude",
     "LOCAL_DIAGNOSTICS": "Local diagnosis",
+    "KNOWLEDGE_REUSE": "Validated knowledge",
     "LOCAL_CHECK": "Local check",
     "": "Not investigated",
 }
